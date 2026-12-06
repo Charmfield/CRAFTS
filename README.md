@@ -1,14 +1,16 @@
 # CRAFTS
 
-**Contraction of Representations and Amplitude Fitting Toolkit of SU(3)_F**
+**Contraction of Representations and Amplitude Fitting Toolkit of $SU(3)_F$**
 
 CRAFTS is an AI agent skill for nonleptonic weak decays of charmed and bottom hadrons
-under SU(3) flavor symmetry. You name a decay mode in plain words. The skill runs one
-Module 0–12 pipeline:
+under $SU(3)$ flavor symmetry. It predicts branching fractions and polarization observables
+for the decay mode you choose. It also gives the complete $SU(3)$ amplitude analysis of that
+mode, independently of any fit, from which the relations among its channels follow. The
+skill runs one Module 0–12 pipeline:
 
-- it derives the SU(3) amplitudes (IRA and TDA, the KPW theorem, first-order SU(3) breaking);
+- it derives the $SU(3)$ amplitudes (IRA and TDA, the KPW theorem, first-order $SU(3)$ breaking);
 - it takes the measurements of the decay mode from the CRAFTS database (or, for a mode not in the database, searches the literature);
-- it binds them to the SU(3) parameters with PDG inputs;
+- it binds them to the $SU(3)$ parameters with PDG inputs;
 - it fits the parameters by least squares and predicts every channel;
 - it writes one PDF report.
 
@@ -26,7 +28,7 @@ It runs under **Claude Code**, **Codex** and **DeepSeek Harness**, on **macOS** 
 | Item | What it is |
 |---|---|
 | `crafts/` | The skill for **macOS** (also Linux): `SKILL.md`, `references/`, `scripts/`, `assets/`, `agents/` |
-| `crafts-windows/` | The same skill for **Windows**. The science and rules are identical; only operating-system details differ (file locking, paths, shell, encoding) |
+| `crafts-windows/` | The same skill for **Windows**. Only operating-system details differ (file locking, paths, shell, encoding) |
 | `check_install.py` | Checks that everything is installed (step 5) |
 | `README.md` | This guide |
 | `LICENSE`, `COPYRIGHT`, `AUTHORS`, `CITATION.cff` | Licence (CC BY 4.0), copyright notice, authors, and how to cite |
@@ -41,14 +43,15 @@ It holds 193 decay modes (34 with measurements), 860 measurement groups
 and 1123 reported values, literature through 2026-11-08. The list of modes is in
 [DATABASE_MODES.md](https://github.com/Charmfield/CRAFTS-database/blob/main/DATABASE_MODES.md).
 
-You do not download it yourself. The first time the skill (or `check_install.py`) needs
+You do not need to download it yourself. The first time the skill (or `check_install.py`) needs
 it, the skill copies it from the fixed link into the folder `SU(3) Database/database`
 inside your CRAFTS folder (about 3 MB to download, 90 MB on disk) and reads that local
-copy from then on. A run only reads the database. Nothing you do changes the published
-one.
+copy from then on. A run only reads the database. You are welcome to modify the data in
+your local copy; nothing you do there changes the published database. The published
+database is updated at regular intervals.
 
 - To get a newer edition of the database later, see step 7.
-- To use a database stored somewhere else, set the environment variable
+- To use a database kept somewhere else, for example your own, set the environment variable
   `SU3_DATABASE_ROOT` to the folder that contains `database/`. The skill then downloads nothing.
 
 **Keep the CRAFTS folder together.** The folder that contains the skill folder is the
@@ -68,9 +71,7 @@ skill into the host. Never copy the skill folder on its own.
 The skill needs the agent to run shell commands, use subagents and reach the internet
 (GitHub for the database, PDG, INSPIRE, arXiv, publisher pages). A mode that is in the
 database reads no papers and needs no subagents. A mode that is **not** in the database
-starts 18 paper-reading subagents, so the host must allow at least 18 at once.
-
-Allow 30–60 minutes for installation. Most of it is the TeX download.
+starts paper-reading subagents, as many as your host allows (18 by default, at least 4).
 
 ---
 
@@ -266,8 +267,8 @@ passed; the first real run is the full test.
 
 Ask in plain words, for example:
 
-- *"Use the crafts skill for D → P P: tree level, no SU(3) breaking."*
-- *"Run the SU(3) pipeline for Λc⁺ → B_n P with first-order SU(3) breaking."*
+- "Use the crafts skill for $D \to PP$: tree level, no $SU(3)$ breaking."
+- "Run the $SU(3)$ pipeline for $\mathbf{B}_c \to \mathbf{B}_n P$ with first-order $SU(3)$ breaking."
 
 The skill asks its questions one by one (Module 0 scenario, PDG reference values,
 Module 11 choices). It shows progress lines while it runs and ends with a PDF report in
@@ -276,7 +277,7 @@ a new run folder inside the CRAFTS folder.
 When the requested mode is in the database (see
 [DATABASE_MODES.md](https://github.com/Charmfield/CRAFTS-database/blob/main/DATABASE_MODES.md)), the skill takes its
 measurements from the database and reads no papers. Other modes start a live literature
-search with 18 subagents. That takes much longer and needs the subagent limits above.
+search with as many subagents as your host allows, which takes considerably longer.
 
 ## 7. Updating
 
@@ -285,7 +286,8 @@ search with 18 subagents. That takes much longer and needs the subagent limits a
   cd ~/CRAFTS && git pull
   ```
   (Windows: `cd C:\CRAFTS; git pull`.) The links keep working.
-- **New database edition:** replace your local copy with the published one.
+- **New database edition:** replace your local copy with the published one. Your local
+  copy is replaced as a whole, so please keep any changes of your own in another folder first.
   - macOS:
     ```bash
     ~/.su3-venv/bin/python ~/CRAFTS/crafts/scripts/fetch_database.py --update
@@ -324,6 +326,8 @@ repository: <https://github.com/Charmfield/CRAFTS/issues> (button **New issue**;
 For a problem, include the error message, your operating system and host, and the last
 lines that `check_install.py` printed.
 
+You are also welcome to write to <liushenglin22@mails.ucas.ac.cn>.
+
 A wrong or missing measurement belongs to the database: <https://github.com/Charmfield/CRAFTS-database/issues>.
 
 ## Licence and copyright
@@ -349,9 +353,9 @@ contributes to an article, a preprint, a thesis, a talk, a report, software or a
 work, state in that work that CRAFTS was used and cite it (the "Cite this repository"
 button on GitHub reads `CITATION.cff`):
 
-> The CRAFTS authors, *CRAFTS: Contraction of Representations and Amplitude Fitting Toolkit of SU(3)_F*, <https://github.com/Charmfield/CRAFTS>.
+> The CRAFTS authors, *CRAFTS: Contraction of Representations and Amplitude Fitting Toolkit of* $SU(3)_F$, <https://github.com/Charmfield/CRAFTS>.
 
-A sentence such as *"The SU(3) amplitudes and fits were obtained with CRAFTS [citation]."*
+A sentence such as "The $SU(3)$ amplitudes and fits were obtained with CRAFTS [citation]."
 is enough. This applies also when an AI assistant ran CRAFTS for you, and when you used a
 version you changed yourself.
 
