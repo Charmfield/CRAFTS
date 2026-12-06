@@ -1,0 +1,4 @@
+interface:
+  display_name: "CRAFTS"
+  short_description: "Derive SU(3) amplitudes and match current decay data."
+  default_prompt: "Use $crafts to run the integrated Module 0-12 pipeline, derive exact SU(3) decay amplitudes, match current branching-fraction and decay-asymmetry measurements, or bind them to the SU(3) amplitude parameters with PDG inputs."

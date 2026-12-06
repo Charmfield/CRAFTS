@@ -1,0 +1,5 @@
+# The local copy of the database (downloaded from its fixed link on first use)
+SU(3) Database/
+# Python and macOS files
+__pycache__/
+.DS_Store

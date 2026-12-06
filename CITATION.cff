@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use CRAFTS, please cite it as below."
+title: "CRAFTS: Contraction of Representations and Amplitude Fitting Toolkit of SU(3)_F"
+type: software
+authors:
+  - name: "The CRAFTS authors"
+repository-code: "https://github.com/Charmfield/CRAFTS"
+url: "https://github.com/Charmfield/CRAFTS"
+license: CC-BY-4.0
+date-released: "2026-12-06"
+abstract: >-
+  An AI agent skill for SU(3) flavor symmetry in nonleptonic weak decays of charmed and
+  bottom hadrons: irreducible-representation and topological-diagram amplitudes, the KPW
+  theorem, first-order SU(3) breaking, experimental inputs from a published database,
+  least-squares fits and predictions, in one Module 0-12 pipeline.
+keywords:
+  - SU(3) flavor symmetry
+  - charmed hadrons
+  - bottom hadrons
+  - nonleptonic weak decays
+  - AI agent skill

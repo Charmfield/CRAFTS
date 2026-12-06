@@ -1,0 +1,96 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]
+\usepackage[margin=@@PAGE_MARGIN@@mm,headsep=5mm,footskip=8mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tabularray}
+\UseTblrLibrary{booktabs}
+\usepackage{longtable,array,xltabular}
+\usepackage{needspace}
+\usepackage{adjustbox}
+\usepackage{tikz}
+\usepackage[compat=1.1.0]{tikz-feynman}
+\tikzfeynmanset{warn luatex=false}
+\usetikzlibrary{positioning,decorations.pathmorphing,decorations.pathreplacing,decorations.markings,calc,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\newfontfamily\FitPlotFont{Times New Roman}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  pdfborder={0 0 0}
+]{hyperref}
+
+\definecolor{ReportInk}{HTML}{161616}
+\definecolor{ReportMuted}{HTML}{5E5E5E}
+\definecolor{ReportRule}{HTML}{A6A6A6}
+\definecolor{ReportHairline}{HTML}{D7D7D7}
+\definecolor{ReportHeader}{HTML}{ECECEC}
+\definecolor{FitMedium}{HTML}{1F5FBF}
+\definecolor{FitLarge}{HTML}{C62828}
+
+\color{ReportInk}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\urlstyle{same}
+\pagestyle{plain}
+
+\newcommand{\ReportItemLabel}[1]{%
+  {\bfseries\color{ReportMuted}#1}\par\nobreak\smallskip
+}
+\newcommand{\ReportItemNote}[1]{%
+  \par\nobreak\smallskip{\color{ReportMuted}#1}%
+}
+\newcommand{\ReportEmptyCell}{\textcolor{ReportHairline}{---}}
+% Separator of header items; all of it is glue, so a line that breaks there starts with the next item.
+\newcommand{\ReportSep}{\hskip 1em\relax\cleaders\hbox to 0.5em{\hss\textcolor{ReportRule}{|}\hss}\hskip 0.5em\relax\hskip 1em\relax}
+\newcommand{\ReportCompactMath}{\medmuskip=2.5mu plus 1mu minus 1.5mu\relax\thickmuskip=3.5mu plus 2mu minus 1mu\relax}
+
+\DefTblrTemplate{contfoot-text}{default}{%
+  \textcolor{ReportMuted}{Continued on the next page}%
+}
+\DefTblrTemplate{conthead-text}{default}{%
+  \textcolor{ReportMuted}{Continued from the previous page}%
+}
+
+\begin{document}
+
+\begin{adjustbox}{max width=\linewidth}
+  \LARGE\bfseries @@REPORT_TITLE@@
+\end{adjustbox}\par
+\vspace{2mm}
+{\small\raggedright
+  \mbox{\textbf{Run date}\enspace @@AS_OF_DATE@@}
+  \ReportSep
+  \mbox{\textbf{Completion state}\enspace @@COMPLETION_STATE@@}
+  \ReportSep
+  \mbox{\textbf{Nonzero channels (flavor basis)}\enspace @@NONZERO_CHANNEL_COUNT@@}
+  \ReportSep
+  \mbox{\textbf{Presented measurements}\enspace @@PRESENTED_MEASUREMENT_COUNT@@}
+  \ReportSep
+  \mbox{\textbf{Blockers}\enspace @@BLOCKER_COUNT@@}\par
+}
+@@THEORY_HEADER@@
+@@DATABASE_PROVENANCE@@
+
+\vspace{3mm}
+@@EXPERIMENTAL_SECTION@@
+
+
+@@DIAGNOSTICS_SECTION@@
+
+@@THEORY_SECTIONS@@
+
+@@LATER_SECTIONS@@
+
+@@SOURCES_SECTION@@
+
+\end{document}

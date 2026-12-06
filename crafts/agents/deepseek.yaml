@@ -1,0 +1,53 @@
+# DeepSeek Harness host profile.
+# Resolve the newest DeepSeek model when the session or run starts.
+# Never pin an older model id and never mix models between main and workers.
+host: deepseek
+model_policy: newest DeepSeek model exposed by the harness at run time
+main:
+  model: deepseek-latest
+  model_resolution: newest DeepSeek model in the harness model list when the session starts
+  reasoning_effort: max
+subagents:
+  model: deepseek-latest
+  model_resolution: same resolution as main, resolved once and reused
+  reasoning_effort: max
+worker_pool:
+  interfaces: 5
+  readers: 13
+  total: 18
+  observed_desktop_profile: 18 # read from the live profile, never assumed
+  preflight:
+    - read the live concurrent-subagent limit before the first mode and record it
+    - a limit below 18 is a typed configuration blocker: the run does not start
+    - close a worker as soon as its queue reports run_complete; a finished child
+      must never keep holding a slot while the next mode is starting
+    - interrupt every child left over from the previous mode, then create all
+      18 and verify the created count before screening; a short pool is closed
+      and refilled instead of being kept as reduced throughput
+initialization:
+  # The maintained initializer knows codex and claude only. Invoke it with the
+  # claude value: that selects the Bash/Read/Write worker boot and the
+  # main-owned pool, which the DeepSeek Harness runs. The profile is applied by
+  # the caller; no new initializer host value is added.
+  host_argument: claude
+  creation_tool: subagent
+  message_tool: send_message
+  interrupt_tool: interrupt_agent
+spawn_arguments:
+  # The harness subagent tool accepts only a description, a prompt and a working
+  # directory. It has no per-subagent model, effort, type or background
+  # parameter, so every subagent inherits the session agent-default-model.
+  keep: [description, prompt]
+  drop: [model, effort, subagent_type, run_in_background]
+  inherited_model: the session agent-default-model resolved once when the run starts
+  inherited_reasoning_effort: max
+verification:
+  # Check once per run, before the first mode, and record the answer in the run
+  # work record. A failed check is a typed configuration blocker, not a run.
+  - the harness session model and reasoning effort resolved at run start
+  - the harness concurrent subagent limit is at least the declared 18 workers,
+    and every earlier child is interrupted before a new pool is opened: a limit
+    of exactly 18 reaches the pool only when nothing else is still running
+  - main, every interface and every reader use that same model and effort
+  - worker IDs, one command per record and the registration calls are unchanged
+  - generated model and effort are recorded as substituted, not as native parity

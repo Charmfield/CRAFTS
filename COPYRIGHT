@@ -1,0 +1,25 @@
+CRAFTS - Contraction of Representations and Amplitude Fitting Toolkit of SU(3)_F
+
+Copyright (C) 2026 The CRAFTS authors (listed in the file AUTHORS).
+
+CRAFTS is licensed under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0). The copyright stays with the CRAFTS authors. You may use CRAFTS, change it
+and share it, provided that, whenever you share it or anything made from it, you give
+credit to "The CRAFTS authors", link to https://github.com/Charmfield/CRAFTS and to the licence, keep this
+notice, and say whether you changed anything.
+
+The full text of the licence is in the file LICENSE and at
+<https://creativecommons.org/licenses/by/4.0/legalcode>.
+
+This notice covers every file of this repository: the skill instructions (SKILL.md,
+references/), the programs (scripts/), the report template (assets/), the host
+profiles (agents/), README.md and check_install.py.
+
+The authors ask everyone who uses CRAFTS in an article, a thesis, a talk or any other
+work to state that CRAFTS was used and to cite it as given in README.md ("How to cite")
+and CITATION.cff.
+
+CRAFTS is provided as it is, without warranty of any kind.
+
+The experimental database is published separately under the same licence:
+https://github.com/Charmfield/CRAFTS-database
