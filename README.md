@@ -71,7 +71,8 @@ skill into the host. Never copy the skill folder on its own.
 The skill needs the agent to run shell commands, use subagents and reach the internet
 (GitHub for the database, PDG, INSPIRE, arXiv, publisher pages). A mode that is in the
 database reads no papers and needs no subagents. A mode that is **not** in the database
-starts paper-reading subagents, as many as your host allows (18 by default, at least 4).
+starts paper-reading subagents and uses the maximum number your host allows. The
+recommended setting for each host is given in step 3.
 
 ---
 
@@ -184,8 +185,8 @@ Then restart Claude Code (the terminal program `claude` or the Code tab of the C
 desktop app). The skill appears as `/crafts`.
 
 Models: use Opus for the main session. Paper-reading subagents use Sonnet and the
-interface subagents use Opus; the skill chooses them itself. The default limit of 20
-concurrent subagents is enough.
+interface subagents use Opus; the skill chooses them itself. Claude Code's default limit
+of 20 concurrent subagents is the recommended value, so nothing needs to be changed.
 
 ### 3B. Codex
 
@@ -210,8 +211,9 @@ On Windows, Codex uses the tools from step 2W, not its bundled ones (its bundled
 lacks `pdftotext.exe`). Tell it once, at the start of a task:
 *"Run this skill's shell commands in Git Bash, and pass the runtime paths that `check_install.py` printed."*
 
-**Both systems** — let Codex run enough subagents: add these lines to
-`~/.codex/config.toml` (Windows: `%USERPROFILE%\.codex\config.toml`):
+**Both systems** — the skill uses the maximum number of subagents Codex allows. The
+recommended setting is the following, in `~/.codex/config.toml`
+(Windows: `%USERPROFILE%\.codex\config.toml`):
 ```toml
 [agents]
 max_concurrent_threads_per_session = 19
@@ -227,8 +229,9 @@ DeepSeek Harness has no skills folder. Instead:
    *"Read `crafts/SKILL.md` in this workspace and follow it as a skill for this task. The skill's Python is `<path from step 2>`."*
    The Python is `~/.su3-venv/bin/python` on macOS and
    `C:/Users/<you>/.su3-venv/Scripts/python.exe` on Windows.
-3. For modes that are not in the database, the harness must allow at least 18 active
-   subagents (the subagent setting `maxActiveSubagents`; 20 is a good value).
+3. For modes that are not in the database, the skill uses the maximum number of subagents
+   the harness allows. The recommended value of the subagent setting `maxActiveSubagents`
+   is 20.
 4. Allow network access when the harness asks.
 
 The skill's DeepSeek profile (`agents/deepseek.yaml`) tells the model how to map the
@@ -277,7 +280,7 @@ a new run folder inside the CRAFTS folder.
 When the requested mode is in the database (see
 [DATABASE_MODES.md](https://github.com/Charmfield/CRAFTS-database/blob/main/DATABASE_MODES.md)), the skill takes its
 measurements from the database and reads no papers. Other modes start a live literature
-search with as many subagents as your host allows, which takes considerably longer.
+search with the maximum number of subagents your host allows, which takes considerably longer.
 
 ## 7. Updating
 

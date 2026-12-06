@@ -12,18 +12,21 @@ subagents:
   model_resolution: same resolution as main, resolved once and reused
   reasoning_effort: max
 worker_pool:
-  interfaces: 5
-  readers: 13
-  total: 18
+  # The pool is the maximum the harness allows; these are the recommended numbers.
+  recommended_interfaces: 5
+  recommended_readers: 13
+  recommended_total: 18
   observed_desktop_profile: 18 # read from the live profile, never assumed
   preflight:
     - read the live concurrent-subagent limit before the first mode and record it
-    - a limit below 18 is a typed configuration blocker: the run does not start
+    - declare what that limit leaves for workers as available_worker_slots; the
+      initializer divides it into interfaces and readers, and a pool smaller
+      than the recommended one is reduced throughput, not a blocker
     - close a worker as soon as its queue reports run_complete; a finished child
       must never keep holding a slot while the next mode is starting
-    - interrupt every child left over from the previous mode, then create all
-      18 and verify the created count before screening; a short pool is closed
-      and refilled instead of being kept as reduced throughput
+    - interrupt every child left over from the previous mode, then create the
+      whole declared pool and verify the created count before screening; a pool
+      left short by children still holding slots is closed and refilled
 initialization:
   # The maintained initializer knows codex and claude only. Invoke it with the
   # claude value: that selects the Bash/Read/Write worker boot and the
@@ -45,9 +48,9 @@ verification:
   # Check once per run, before the first mode, and record the answer in the run
   # work record. A failed check is a typed configuration blocker, not a run.
   - the harness session model and reasoning effort resolved at run start
-  - the harness concurrent subagent limit is at least the declared 18 workers,
-    and every earlier child is interrupted before a new pool is opened: a limit
-    of exactly 18 reaches the pool only when nothing else is still running
+  - the harness concurrent subagent limit is recorded and the declared pool fits
+    it, and every earlier child is interrupted before a new pool is opened: the
+    whole limit reaches the pool only when nothing else is still running
   - main, every interface and every reader use that same model and effort
   - worker IDs, one command per record and the registration calls are unchanged
   - generated model and effort are recorded as substituted, not as native parity

@@ -136,7 +136,7 @@ Main declares the worker budget once; the [host appendix](#m10-network-host-appe
 gives each host's accounting and default. A run whose mode is in the experimental database
 has no pool: its bridge is the control plane alone (zero readers and interfaces), and no
 owner, creation request or release event exists. `_prepare_module10_workers` reserves
-`max(3, round(budget/3.6))` interfaces and the remaining readers for that budget, with models from the single host
+`max(1, round(budget/3.6))` interfaces and the remaining readers for that budget (any budget of at least one interface and one reader), with models from the single host
 table `module10_worker_protocol.WORKER_MODELS` (Codex: `gpt-6-astra/xhigh` interfaces
 and `gpt-6.1-sol/max` readers; Claude Code: `opus` interfaces and `sonnet/xhigh` readers),
 which adapter readiness and activation acknowledgements also use. Declared, created
@@ -971,7 +971,7 @@ model and reasoning-effort assignments.
 
 | Primitive | Codex | Claude Code |
 |---|---|---|
-| Worker budget | remaining slots after main, the owner and retained reservations | `available_worker_slots`, default 18 (5 interfaces + 13 readers); keep main's agents below the concurrent-subagent limit (default 20) |
+| Worker budget | remaining slots after main, the owner and retained reservations | `available_worker_slots`: the maximum the host allows after main's other agents; recommended and default 18 (5 interfaces + 13 readers), which fits the default concurrent-subagent limit of 20 |
 | Pool owner | owner subagent; delegates the uncreated remainder to main | main |
 | Create | `spawn_agent(spawn_args)`: `task_name`, `fork_turns`, `model`, `reasoning_effort`, `message` | Agent tool with `spawn_args`: `description`, `subagent_type: general-purpose`, `model`, `effort` (readers), `run_in_background: true`, `prompt` (omit `run_in_background` where the tool has no such parameter) |
 | Register | `_register_module10_worker(startup, worker_id=declared worker_id, native_agent_id=returned ID)` | same, with the returned agent ID |

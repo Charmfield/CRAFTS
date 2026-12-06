@@ -578,15 +578,15 @@ def _prepare_module10_workers(initialization_path: str | Path, *, available_work
         _atomic_json(launch_path, launch)
         return []
     if available_worker_slots is None and host == "claude":
-        # Eighteen workers stay below Claude Code's default concurrent-subagent
-        # limit of 20 together with main's other agents.
+        # The recommended pool: eighteen workers fit Claude Code's default
+        # concurrent-subagent limit of 20 together with main's other agents.
         available_worker_slots = 18
-    if type(available_worker_slots) is not int or available_worker_slots < 4:
-        raise PaperWorkerSchedulingBlocker("the formal run needs three interfaces and at least one reader")
+    if type(available_worker_slots) is not int or available_worker_slots < 2:
+        raise PaperWorkerSchedulingBlocker("the formal run needs one interface and one reader")
     owner = startup["owner_task_path"]
-    # One interface encodes what about 2.6 readers produce (5 of 18 by default);
-    # three fixed interfaces were a saturated queue behind fifteen readers.
-    interfaces = max(3, round(available_worker_slots / 3.6))
+    # The pool is whatever the host allows. One interface encodes what about
+    # 2.6 readers produce (5 of the recommended 18).
+    interfaces = max(1, round(available_worker_slots / 3.6))
     capacity = available_worker_slots - interfaces
     roles = [(f"interface{index:02d}", "interface") for index in range(1, interfaces + 1)]
     roles.extend((f"reader{index:02d}", "paper") for index in range(1, capacity + 1))
