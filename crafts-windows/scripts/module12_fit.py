@@ -470,13 +470,24 @@ def chi2_survival(chi2: float, dof: int) -> float:
 
 
 def _local_fit(model: FitModel, best: np.ndarray):
-    """Residuals, Jacobian, singular values, flat directions and covariance at a minimum."""
+    """Residuals, Jacobian, singular values, flat directions and covariance at a minimum.
+
+    A flat direction changes no fitted value, whatever the size of a row's gradient. The singular values are those
+    of the Jacobian with every row brought down to at most the median row size, so that one steep row (a ratio
+    whose denominator vanishes at the minimum) cannot hide the other rows. The covariance is (J^T J)^+ of the
+    Jacobian itself on the determined subspace.
+    """
     r, J = model.residuals(best)
-    _, s, vt = np.linalg.svd(J, full_matrices=True)
+    size = np.linalg.norm(J, axis=1)
+    typical = np.median(size[size > 0]) if np.any(size > 0) else 1.0
+    _, s, vt = np.linalg.svd(J * np.minimum(1.0, typical / np.where(size > 0, size, 1.0))[:, None], full_matrices=True)
     s_full = np.zeros(model.dim); s_full[:len(s)] = s
     flat_mask = s_full <= _FLAT_RELATIVE * (s_full[0] if s_full[0] > 0 else 1.0)
     kept = vt[~flat_mask]
-    covariance = kept.T @ np.diag(1.0 / s_full[~flat_mask] ** 2) @ kept if len(kept) else np.zeros((model.dim,) * 2)
+    covariance = np.zeros((model.dim,) * 2)
+    if len(kept):
+        _, s_kept, w = np.linalg.svd(J @ kept.T, full_matrices=False)
+        covariance = kept.T @ w.T @ np.diag(1.0 / s_kept ** 2) @ w @ kept
     return r, J, s_full, vt[flat_mask], covariance
 
 
@@ -516,10 +527,12 @@ def analyse(model: FitModel, chi2s: np.ndarray, params: np.ndarray) -> dict[str,
             chosen = int(index)
             break
         excluded.append({"chi2": float(chi2s[index]), "totals": totals})
-    best, best_chi2 = model.minimize(params[order[0] if chosen is None else chosen], iterations=2000)
+    selected = int(order[0]) if chosen is None else chosen
+    best, best_chi2 = model.minimize(params[selected], iterations=2000)
     totals = branching_totals(model, best)
     r, J, s_full, flat_vectors, covariance = _local_fit(model, best)
-    reaching = [int(i) for i in order if chi2s[i] - best_chi2 < SAME_FIT]
+    # Uniqueness refers to the selected minimum: a start that ends in a lower, excluded minimum does not reach it.
+    reaching = [int(i) for i in order if chi2s[i] - best_chi2 < SAME_FIT and chi2s[selected] - chi2s[i] < SAME_FIT]
     determined = np.array([not np.any(np.abs(flat_vectors[:, k]) > 1e-6) for k in range(model.dim)]) \
         if len(flat_vectors) else np.ones(model.dim, bool)
     sigma = np.sqrt(np.clip(np.diag(covariance), 0, None))
@@ -584,6 +597,7 @@ def analyse(model: FitModel, chi2s: np.ndarray, params: np.ndarray) -> dict[str,
         "singular_values": s_full.tolist(),
         "starts": int(len(chi2s)), "starts_reaching_best": len(reaching),
         "distinct_minima": distinct[:50], "distinct_minima_count": len(distinct),
+        "next_minima": [value for value in distinct if value - chi2s[selected] >= SAME_FIT][:3],   # above the selected one
         "branching_bound": {"totals": totals, "excluded_minima": excluded, "admissible": chosen is not None},
         "start_chi2": chi2s.tolist(),
         "observables": observables,

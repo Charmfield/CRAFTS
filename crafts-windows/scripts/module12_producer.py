@@ -131,7 +131,7 @@ def analysis_question(fit, observable_map, result, comparison) -> dict[str, obje
                                           "fitted_values", "dof", "chi2", "chi2_per_dof", "p_value", "starts",
                                           "starts_reaching_best", "distinct_minima_count")}
                | {"same_fit_delta_chi2": SAME_FIT,
-                  "next_minima_delta_chi2": [round(m - fit["chi2"], 3) for m in fit["distinct_minima"][1:4]],
+                  "next_minima_delta_chi2": [round(m - fit["chi2"], 3) for m in fit["next_minima"]],
                   "flat_directions": [{label: round(c, 3) for label, c in zip(labels, vector) if abs(c) > 0.05}
                                       for vector in fit["flat_directions"]]},
         "chi2_breakdown": {
@@ -369,8 +369,8 @@ def _flat_tex(fit, observable_map, json_path) -> str:
 
 
 def _uniqueness_tex(fit) -> str:
-    following = fit["distinct_minima"][1:2]
-    gap = rf" The next-lowest minimum lies $\Delta\chi^2={following[0] - fit['chi2']:.2f}$ above." if following else ""
+    following = fit["next_minima"][:1]
+    gap = rf" The next minimum lies $\Delta\chi^2={following[0] - fit['chi2']:.2f}$ above." if following else ""
     return (rf"The best fit is unique: starts ending less than $\Delta\chi^2={SAME_FIT:g}$ above the minimum are the "
             r"same fit, as are points related by an exact symmetry of the observables, such as the overall sign"
             + (", or moved along the flat directions" if fit["flat_directions"] else "") + "." + gap)

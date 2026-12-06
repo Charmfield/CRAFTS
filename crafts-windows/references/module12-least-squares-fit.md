@@ -58,11 +58,15 @@ The report states each parent's sum and the excluded minima (`branching_bound` i
    counted at that resolution. This includes the exact symmetries (overall sign; complex
    conjugation when no measured observable is odd under it) and moves along the flat directions,
    where starts also stop marginally short of the minimum. The report also gives $\Delta\chi^2$ to
-   the next-lowest distinct minimum: a small gap means the data barely prefer the best fit over
-   another one.
+   the next distinct minimum above it: a small gap means the data barely prefer the best fit over
+   another one. When the branching-fraction bound excludes lower minima, the best fit is the
+   selected minimum: a start that ends in an excluded minimum does not reach it, and the next
+   minima are those above it.
    Overfitting would show as $\chi^2/\mathrm{d.o.f.}\ll1$, not as several best fits.
 3. Flat directions, truthfully: right singular vectors of the residual Jacobian at the
-   minimum with singular value below $10^{-8}$ of the largest. A parameter with a component
+   minimum with singular value below $10^{-8}$ of the largest, every row first brought down to
+   at most the median row size (one steep row, such as a ratio whose denominator vanishes at
+   the minimum, cannot hide the others). A parameter with a component
    along one is undetermined, and the report names the determined or undetermined ones. The
    combinations themselves are listed when the listing is short (at most 24 terms); otherwise
    the report gives their number and the JSON path of a basis of them.
